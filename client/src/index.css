@@ -1,10 +1,27 @@
-body {
-  font-family: "Rubik", system-ui, sans-serif;
-  background: #f6f7f9;
+/* One theme for the whole app: Inter font, near-black surfaces, emerald accent. */
+:root {
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+  --bs-body-bg: #f6f7f9;
+  --bs-dark-rgb: 11, 18, 16;
+  --bs-link-color-rgb: 4, 120, 87;
+  --bs-link-hover-color-rgb: 6, 95, 70;
 }
 
-h1 {
-  font-family: "Rubik Mono One", "Rubik", sans-serif;
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.btn-success {
+  --bs-btn-bg: #047857;
+  --bs-btn-border-color: #047857;
+  --bs-btn-hover-bg: #065f46;
+  --bs-btn-hover-border-color: #065f46;
+  --bs-btn-active-bg: #064e3b;
+  --bs-btn-active-border-color: #064e3b;
+  --bs-btn-disabled-bg: #047857;
+  --bs-btn-disabled-border-color: #047857;
 }
 
 .hero h1 {
