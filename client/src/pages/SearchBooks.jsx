@@ -135,10 +135,9 @@ function SearchBooks() {
                     Auth.loggedIn() && (
                       <Button
                         className="w-100"
-                        variant={isSaved ? "outline-secondary" : "info"}
+                        variant={isSaved ? "outline-secondary" : "success"}
                         disabled={isSaved}
-                        onClick={() => handleSaveBook(book)}
-                      >
+                        onClick={() => handleSaveBook(book)}>
                         {isSaved ? "Saved ✓" : "Save this book"}
                       </Button>
                     )
