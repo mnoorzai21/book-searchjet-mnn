@@ -3,14 +3,20 @@ import { Card } from "react-bootstrap";
 // One book in a results grid. `action` is the button shown at the bottom.
 function BookCard({ book, action }) {
   return (
-    <Card className="h-100 book-card" border="dark">
-      {book.image && (
+    <Card className="h-100 book-card">
+      {book.image ? (
         <Card.Img
           variant="top"
           src={book.image}
           alt={`The cover for ${book.title}`}
           className="book-cover"
         />
+      ) : (
+        // Same size as a cover, so every card in a row lines up.
+        <div className="book-cover book-cover-placeholder" aria-hidden="true">
+          <span>📖</span>
+          No cover
+        </div>
       )}
       <Card.Body className="d-flex flex-column">
         <Card.Title>
