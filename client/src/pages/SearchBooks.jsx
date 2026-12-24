@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { Alert, Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
+import {
+  Alert,
+  Button,
+  Col,
+  Container,
+  Form,
+  Row,
+  Spinner,
+} from "react-bootstrap";
 import { useApolloClient, useMutation } from "@apollo/client";
 
 import BookCard from "../components/BookCard";
@@ -12,6 +20,14 @@ import Auth from "../utils/auth";
 function toBookInput({ bookId, authors, title, description, image, link }) {
   return { bookId, authors, title, description, image, link };
 }
+
+// One-click searches so visitors can try the app right away.
+const EXAMPLE_SEARCHES = [
+  "Atomic Habits",
+  "Clean Code",
+  "Dune",
+  "The Psychology of Money",
+];
 
 function SearchBooks() {
   const client = useApolloClient();
@@ -29,12 +45,11 @@ function SearchBooks() {
     saveBookIds(savedBookIds);
   }, [savedBookIds]);
 
-  const handleFormSubmit = async (event) => {
-    event.preventDefault();
+  // Runs a search, from the form or from an example chip.
+  const runSearch = async (rawQuery) => {
+    const query = rawQuery.trim();
 
-    const query = searchInput.trim();
-
-    if (!query) {
+    if (!query || searching) {
       return;
     }
 
@@ -62,6 +77,11 @@ function SearchBooks() {
     }
   };
 
+  const handleFormSubmit = (event) => {
+    event.preventDefault();
+    runSearch(searchInput);
+  };
+
   const handleSaveBook = async (book) => {
     if (!Auth.loggedIn()) {
       return;
@@ -86,7 +106,11 @@ function SearchBooks() {
     <>
       <div className="hero text-light bg-dark py-5 mb-4">
         <Container>
-          <h1>Search for Books!</h1>
+          <h1 className="mb-2">Find your next book</h1>
+          <p className="lead text-white-50 mb-4">
+            Search millions of books from Google Books and save the ones you
+            want to read.
+          </p>
           <Form onSubmit={handleFormSubmit}>
             <Row className="g-2">
               <Col xs={12} md={8}>
@@ -101,18 +125,44 @@ function SearchBooks() {
                 />
               </Col>
               <Col xs={12} md={4}>
-                <Button type="submit" variant="success" size="lg" className="w-100" disabled={searching}>
-                  {searching ? <Spinner size="sm" animation="border" /> : "Search"}
+                <Button
+                  type="submit"
+                  variant="success"
+                  size="lg"
+                  className="w-100"
+                  disabled={searching}>
+                  {searching ? (
+                    <Spinner size="sm" animation="border" />
+                  ) : (
+                    "Search"
+                  )}
                 </Button>
               </Col>
             </Row>
           </Form>
+          <div className="mt-3">
+            <span className="text-white-50 me-2">Try:</span>
+            {EXAMPLE_SEARCHES.map((example) => (
+              <Button
+                key={example}
+                variant="outline-light"
+                size="sm"
+                className="rounded-pill me-2 mb-2"
+                disabled={searching}
+                onClick={() => runSearch(example)}>
+                {example}
+              </Button>
+            ))}
+          </div>
         </Container>
       </div>
 
       <Container className="pb-5">
         {searchError && (
-          <Alert variant="danger" dismissible onClose={() => setSearchError("")}>
+          <Alert
+            variant="danger"
+            dismissible
+            onClose={() => setSearchError("")}>
             {searchError}
           </Alert>
         )}
@@ -120,7 +170,9 @@ function SearchBooks() {
         <h2 className="h4 mb-4">{heading}</h2>
 
         {!Auth.loggedIn() && searchedBooks.length > 0 && (
-          <p className="text-muted">Log in or sign up to save books to your list.</p>
+          <p className="text-muted">
+            Log in or sign up to save books to your list.
+          </p>
         )}
 
         <Row xs={1} md={2} lg={3} className="g-4">
